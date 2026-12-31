@@ -17,7 +17,7 @@ interface NavItem {
 
 export const navItems: NavItem[] = [
 	{ to: "/", name: "Home" },
-	{ to: "/", hash: "listening", name: "Listening" },
+	{ to: "/", hash: "listening", name: "Music" },
 	{ to: "/", hash: "reading", name: "Reading" },
 ];
 
