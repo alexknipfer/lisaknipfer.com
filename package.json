@@ -21,8 +21,8 @@
 		"intent": "node ./node_modules/@tanstack/intent/dist/cli.mjs"
 	},
 	"dependencies": {
-		"@fontsource/fraunces": "^6.0.3",
-		"@fontsource/outfit": "^6.0.1",
+		"@fontsource/monaspace-krypton": "^5.3.1",
+		"@fontsource/monaspace-neon": "^5.3.1",
 		"@t3-oss/env-core": "^0.13.11",
 		"@tailwindcss/vite": "^4.3.3",
 		"@tanstack/react-devtools": "0.10.14",

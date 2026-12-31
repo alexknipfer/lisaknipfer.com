@@ -1,11 +1,11 @@
 @import "tailwindcss";
-@import "@fontsource/fraunces/400.css";
-@import "@fontsource/fraunces/400-italic.css";
-@import "@fontsource/fraunces/600.css";
-@import "@fontsource/fraunces/700.css";
-@import "@fontsource/outfit/400.css";
-@import "@fontsource/outfit/500.css";
-@import "@fontsource/outfit/600.css";
+@import "@fontsource/monaspace-neon/400.css";
+@import "@fontsource/monaspace-neon/500.css";
+@import "@fontsource/monaspace-neon/600.css";
+@import "@fontsource/monaspace-neon/700.css";
+@import "@fontsource/monaspace-krypton/500.css";
+@import "@fontsource/monaspace-krypton/600.css";
+@import "@fontsource/monaspace-krypton/700.css";
 
 /* `.dark` is toggled on <html> by src/lib/theme.tsx (dark is the default). */
 @custom-variant dark (&:where(.dark, .dark *));
@@ -42,10 +42,11 @@
 }
 
 @theme inline {
-	--font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
-		"Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-	--font-title: "Fraunces", ui-serif, Georgia, Cambria, "Times New Roman",
-		Times, serif;
+	--font-sans: "Monaspace Neon", ui-monospace, SFMono-Regular, Menlo, monospace,
+		"Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+	--font-title: "Monaspace Krypton", ui-monospace, SFMono-Regular, Menlo,
+		monospace, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+		"Noto Color Emoji";
 
 	--color-primary: var(--primary);
 	--color-secondary: var(--secondary);

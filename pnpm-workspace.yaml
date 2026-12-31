@@ -1,6 +1,6 @@
 minimumReleaseAgeExclude:
-  - '@fontsource/fraunces@6.0.3'
-  - '@fontsource/outfit@6.0.1'
+  - '@fontsource/monaspace-krypton@5.3.1'
+  - '@fontsource/monaspace-neon@5.3.1'
   - '@tanstack/react-router@1.170.45'
   - '@tanstack/react-start-client@1.168.43'
   - '@tanstack/react-start-rsc@0.1.64'

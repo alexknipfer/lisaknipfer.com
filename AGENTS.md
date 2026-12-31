@@ -27,8 +27,8 @@ currently-reading shelf. All copy and content except Lisa's name is placeholder.
 - Vite 8, Nitro (Vercel preset auto-detected on Vercel)
 - Tailwind CSS v4 (CSS-first config in `src/styles.css`, class-based dark mode, dark by default)
 - Biome (lint + format), Vitest (unit tests), pnpm
-- `vite-plugin-svgr` (SVG → React via `?react`), `@fontsource/fraunces` (headings) +
-  `@fontsource/outfit` (body), `@vercel/analytics`, `clsx`
+- `vite-plugin-svgr` (SVG → React via `?react`), `@fontsource/monaspace-krypton`
+  (headings) + `@fontsource/monaspace-neon` (body), `@vercel/analytics`, `clsx`
 
 ## Scripts
 
@@ -103,7 +103,8 @@ a fresh `SPOTIFY_REFRESH_TOKEN`; add that redirect URI to the Spotify app first.
   `src/styles.css` (`surface`, `surface-elevated`, `fg`, `fg-muted`, `fg-highlighted`, `line`,
   `primary`, `secondary`, `on-primary`) swap values under `.dark`; use them instead of raw
   gray/zinc classes. Dark is the default theme; the toggle persists to `localStorage`.
-- Type: Fraunces (headings, italic accents) + Outfit (body).
+- Type: Monaspace Krypton (headings) + Monaspace Neon (body) — mono type, same as
+  alexknipfer.com.
 - Layout: `max-w-4xl` column with side borders (`sm:border-x`) in `__root.tsx`.
 - Nav: fixed floating pill that morphs into a full-width blurred bar after 20px of scroll;
   separate mobile bar with a collapsing menu. Links are router `Link`s to `/#listening` and

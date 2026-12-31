@@ -166,12 +166,12 @@ importers:
 
   .:
     dependencies:
-      '@fontsource/fraunces':
-        specifier: ^6.0.3
-        version: 6.0.3
-      '@fontsource/outfit':
-        specifier: ^6.0.1
-        version: 6.0.1
+      '@fontsource/monaspace-krypton':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/monaspace-neon':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@t3-oss/env-core':
         specifier: ^0.13.11
         version: 0.13.11(typescript@7.1.2)(zod@4.6.7)
@@ -423,11 +423,11 @@ packages:
   '@floating-ui/utils@0.2.13':
     resolution: {integrity: sha512-5dSoJ3TQsGLtUbvINWs/cpQv8VIzMF7s3axJYsYdhE7D8CFVwT60c3RTEuXZVCmwlIp36dqaeBQ5mvy4c0A2jg==}
 
-  '@fontsource/fraunces@6.0.3':
-    resolution: {integrity: sha512-Re+M970mxcC72LDI9Ptv+v42wF0q77mSiZIetBMco/j4JOOovz30Z/0iVaXohaPB/Wt5l7+dUkT7gpVbhDZP7A==}
+  '@fontsource/monaspace-krypton@5.3.1':
+    resolution: {integrity: sha512-oOdXaqX/IIqaWkXDcpU4F5Hz6xW6Ncn1TB8WJef+CPnLs14wqUGfAKXrUG42Iik1vHIc23nqkD5tubk2vQ+XOQ==}
 
-  '@fontsource/outfit@6.0.1':
-    resolution: {integrity: sha512-W9g+kf6orOSPXuWWn4r9FwOUvkiLMu/FP93PjWx2x3D1CV2GbqiapI0HEu1xwC52OKivZ7aaPjzzbpMAsHdeiw==}
+  '@fontsource/monaspace-neon@5.3.1':
+    resolution: {integrity: sha512-hAXa4sNc/E7x211xPB1TaOGUn15CTzGH4aLa2Q0KpnjLRHqxZEZHXaXoRthcLAlVCb/gdQcKbcvRdTWhSz2fmw==}
 
   '@internationalized/number@3.6.10':
     resolution: {integrity: sha512-3O/Lxb+GVotSWoHnDdAAMk1EZGvONa7hAKr+YCCMsSjpfbCg0Z7Yx1QrQueTCfJR+unaIBQ+yJqrN53WNPwyfA==}
@@ -2360,9 +2360,9 @@ snapshots:
 
   '@floating-ui/utils@0.2.13': {}
 
-  '@fontsource/fraunces@6.0.3': {}
+  '@fontsource/monaspace-krypton@5.3.1': {}
 
-  '@fontsource/outfit@6.0.1': {}
+  '@fontsource/monaspace-neon@5.3.1': {}
 
   '@internationalized/number@3.6.10':
     dependencies:
