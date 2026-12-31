@@ -23,7 +23,7 @@ const socialAccounts = [
 
 export function Footer() {
 	return (
-		<footer className="-mx-4 mt-10 border-t border-line px-4 py-6 sm:-mx-6 lg:-mx-8">
+		<footer className="-mx-4 mt-12 border-t border-line px-4 py-6 sm:-mx-6 lg:-mx-8">
 			<div className="flex flex-col items-center gap-5 text-center sm:flex-row sm:justify-between sm:text-left">
 				<div className="flex items-center gap-3">
 					<img

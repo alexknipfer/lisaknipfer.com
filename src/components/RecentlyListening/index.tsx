@@ -9,7 +9,11 @@ export function RecentlyListening() {
 	const { tracks, isLoading } = useRecentlyPlayed();
 
 	return (
-		<section id="listening" aria-labelledby="listening-title">
+		<section
+			id="listening"
+			aria-labelledby="listening-title"
+			className="border-t border-line-accented pt-12 sm:pt-16"
+		>
 			<SectionHeader
 				id="listening-title"
 				eyebrow="On repeat"
@@ -28,7 +32,7 @@ export function RecentlyListening() {
 				}
 			/>
 
-			<div className="mt-5 rounded-2xl border border-line bg-surface-elevated/40 p-4 sm:p-5">
+			<div className="mt-6 rounded-2xl border border-line bg-surface-elevated/40 p-4 sm:p-5">
 				<div className="mb-3 flex items-center justify-between gap-3 border-b border-line pb-3">
 					<span className="flex items-center gap-2 text-xs font-medium text-fg-muted">
 						<SpotifyIcon className="size-4 text-[#1ed760]" aria-hidden="true" />

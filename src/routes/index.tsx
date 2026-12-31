@@ -15,7 +15,7 @@ const favoriteThings = ["iced coffee", "romantasy", "thrifting", "long walks"];
 function Home() {
 	return (
 		<>
-			<section className="relative flex flex-col items-center pt-6 pb-8 text-center sm:pt-10 sm:pb-10">
+			<section className="relative flex flex-col items-center pt-6 pb-12 text-center sm:pt-10 sm:pb-16">
 				<div className="relative mb-5">
 					<div
 						aria-hidden="true"

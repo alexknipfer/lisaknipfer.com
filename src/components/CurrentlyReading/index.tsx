@@ -7,7 +7,7 @@ export function CurrentlyReading() {
 		<section
 			id="reading"
 			aria-labelledby="reading-title"
-			className="pt-10 sm:pt-12"
+			className="border-t border-line-accented pt-12 sm:pt-16"
 		>
 			<SectionHeader
 				id="reading-title"
@@ -16,7 +16,7 @@ export function CurrentlyReading() {
 				description="There is always a book (or three) in progress. Here is what has my attention right now."
 			/>
 
-			<div className="mt-5 grid gap-3 lg:grid-cols-[1.55fr_1fr]">
+			<div className="mt-6 grid gap-4 lg:grid-cols-[1.55fr_1fr]">
 				<article className="rounded-2xl border border-line bg-surface-elevated/40 p-4 sm:p-5">
 					<div className="flex flex-col gap-4 sm:flex-row sm:gap-5">
 						<BookCover
