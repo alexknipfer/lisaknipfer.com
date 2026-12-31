@@ -40,20 +40,20 @@ export const Route = createRootRouteWithContext<{
 
 function NotFound() {
 	return (
-		<div className="flex flex-col items-center py-24 text-center sm:py-32">
-			<p className="text-[0.68rem] font-medium tracking-[0.22em] text-primary uppercase">
-				✦ Lost in the stacks ✦
+		<div className="flex flex-col items-center py-16 text-center sm:py-24">
+			<p className="text-[0.68rem] font-medium tracking-[0.18em] text-primary uppercase">
+				Lost in the stacks
 			</p>
-			<h1 className="mt-4 font-title text-6xl font-semibold text-fg-highlighted">
+			<h1 className="mt-3 font-title text-5xl font-semibold text-fg-highlighted">
 				404
 			</h1>
-			<p className="mt-4 max-w-sm text-balance text-fg-muted">
+			<p className="mt-3 max-w-sm text-balance text-fg-muted">
 				This page seems to have wandered off. Let&apos;s get you back to
 				something good.
 			</p>
 			<Link
 				to="/"
-				className="mt-8 inline-flex items-center gap-2 rounded-full bg-linear-to-r from-primary to-secondary px-5 py-2.5 text-sm font-medium text-on-primary shadow-lg shadow-primary/20 transition hover:brightness-105"
+				className="mt-6 inline-flex items-center gap-2 rounded-full bg-linear-to-r from-primary to-secondary px-5 py-2.5 text-sm font-medium text-on-primary shadow-lg shadow-primary/20 transition hover:brightness-105"
 			>
 				Back home
 			</Link>
@@ -81,7 +81,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 					</div>
 					<Nav />
 					<div className="relative mx-auto flex min-h-screen w-full max-w-4xl flex-col border-line px-4 pt-14 sm:border-x sm:px-6 lg:px-8">
-						<main className="flex-1 pb-16 sm:pb-24">{children}</main>
+						<main className="flex-1 pb-10 sm:pb-12">{children}</main>
 						<Footer />
 					</div>
 				</ThemeProvider>

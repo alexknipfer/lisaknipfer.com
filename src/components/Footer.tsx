@@ -23,8 +23,8 @@ const socialAccounts = [
 
 export function Footer() {
 	return (
-		<footer className="-mx-4 mt-20 border-t border-line px-4 py-10 sm:-mx-6 lg:-mx-8">
-			<div className="flex flex-col items-center gap-6 text-center sm:flex-row sm:justify-between sm:text-left">
+		<footer className="-mx-4 mt-10 border-t border-line px-4 py-6 sm:-mx-6 lg:-mx-8">
+			<div className="flex flex-col items-center gap-5 text-center sm:flex-row sm:justify-between sm:text-left">
 				<div className="flex items-center gap-3">
 					<img
 						src="/static/images/avatar-sm.jpg"
@@ -57,7 +57,7 @@ export function Footer() {
 					))}
 				</div>
 			</div>
-			<p className="mt-8 text-center text-xs text-fg-dimmed sm:text-left">
+			<p className="mt-5 text-center text-xs text-fg-dimmed sm:text-left">
 				© {new Date().getFullYear()} {siteConfig.name}. Made with{" "}
 				<span aria-hidden="true" className="text-primary">
 					♥

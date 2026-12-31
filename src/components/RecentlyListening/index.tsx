@@ -28,8 +28,8 @@ export function RecentlyListening() {
 				}
 			/>
 
-			<div className="mt-6 rounded-2xl border border-line bg-surface-elevated/40 p-4 sm:p-6">
-				<div className="mb-4 flex items-center justify-between gap-3 border-b border-line pb-4">
+			<div className="mt-5 rounded-2xl border border-line bg-surface-elevated/40 p-4 sm:p-5">
+				<div className="mb-3 flex items-center justify-between gap-3 border-b border-line pb-3">
 					<span className="flex items-center gap-2 text-xs font-medium text-fg-muted">
 						<SpotifyIcon className="size-4 text-[#1ed760]" aria-hidden="true" />
 						Live from my Spotify
@@ -43,7 +43,7 @@ export function RecentlyListening() {
 				{isLoading ? (
 					<TrackSkeletons />
 				) : tracks && tracks.length > 0 ? (
-					<ul className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 lg:grid-cols-5">
+					<ul className="grid grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-3 lg:grid-cols-5">
 						{tracks.map((track) => (
 							<li key={track.id}>
 								<TrackCard track={track} />
@@ -86,7 +86,7 @@ function TrackCard({ track }: { track: RecentlyPlayedTrack }) {
 					<MusicIcon aria-hidden="true" className="size-4" />
 				</span>
 			</div>
-			<p className="mt-3 truncate text-sm font-medium text-fg-highlighted">
+			<p className="mt-2.5 truncate text-sm font-medium text-fg-highlighted">
 				{track.songName}
 			</p>
 			<p className="mt-0.5 truncate text-xs text-fg-muted">{track.artists}</p>
@@ -98,14 +98,14 @@ function TrackSkeletons() {
 	return (
 		<div
 			role="status"
-			className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 lg:grid-cols-5"
+			className="grid grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-3 lg:grid-cols-5"
 		>
 			<span className="sr-only">Loading recently played tracks</span>
 			{["one", "two", "three", "four", "five"].map((key) => (
 				<div key={key} className="animate-pulse">
 					<div className="aspect-square rounded-xl bg-line/70" />
-					<div className="mt-3 h-3 w-3/4 rounded-sm bg-line/70" />
-					<div className="mt-2 h-3 w-1/2 rounded-sm bg-line/50" />
+					<div className="mt-2.5 h-3 w-3/4 rounded-sm bg-line/70" />
+					<div className="mt-1.5 h-3 w-1/2 rounded-sm bg-line/50" />
 				</div>
 			))}
 		</div>
@@ -114,7 +114,7 @@ function TrackSkeletons() {
 
 function EmptyState() {
 	return (
-		<div className="flex flex-col items-center gap-3 px-4 py-10 text-center">
+		<div className="flex flex-col items-center gap-3 px-4 py-8 text-center">
 			<span className="grid size-12 place-items-center rounded-full bg-linear-to-br from-primary/20 to-secondary/20 text-primary">
 				<SpotifyIcon aria-hidden="true" className="size-6" />
 			</span>

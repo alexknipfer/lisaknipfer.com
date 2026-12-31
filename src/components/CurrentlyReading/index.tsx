@@ -4,7 +4,11 @@ import { currentlyReading, upNext } from "#/lib/books";
 
 export function CurrentlyReading() {
 	return (
-		<section id="reading" aria-labelledby="reading-title" className="pt-20">
+		<section
+			id="reading"
+			aria-labelledby="reading-title"
+			className="pt-10 sm:pt-12"
+		>
 			<SectionHeader
 				id="reading-title"
 				eyebrow="On my nightstand"
@@ -12,9 +16,9 @@ export function CurrentlyReading() {
 				description="There is always a book (or three) in progress. Here is what has my attention right now."
 			/>
 
-			<div className="mt-6 grid gap-4 lg:grid-cols-[1.55fr_1fr]">
-				<article className="rounded-2xl border border-line bg-surface-elevated/40 p-5 sm:p-6">
-					<div className="flex flex-col gap-5 sm:flex-row sm:gap-6">
+			<div className="mt-5 grid gap-3 lg:grid-cols-[1.55fr_1fr]">
+				<article className="rounded-2xl border border-line bg-surface-elevated/40 p-4 sm:p-5">
+					<div className="flex flex-col gap-4 sm:flex-row sm:gap-5">
 						<BookCover
 							book={currentlyReading}
 							className="w-28 shrink-0 sm:w-36"
@@ -24,17 +28,17 @@ export function CurrentlyReading() {
 								<span className="size-1.5 rounded-full bg-primary" />
 								Currently reading
 							</span>
-							<h3 className="mt-3 font-title text-2xl font-semibold text-balance text-fg-highlighted">
+							<h3 className="mt-2 font-title text-xl font-semibold text-balance text-fg-highlighted sm:text-2xl">
 								{currentlyReading.title}
 							</h3>
 							<p className="mt-1 text-sm text-fg-muted">
 								by {currentlyReading.author}
 							</p>
-							<p className="mt-3 text-sm leading-relaxed text-fg-muted italic">
+							<p className="mt-2.5 text-sm leading-relaxed text-fg-muted">
 								&ldquo;{currentlyReading.note}&rdquo;
 							</p>
 
-							<div className="mt-5">
+							<div className="mt-4">
 								<div className="flex items-center justify-between text-xs text-fg-muted">
 									<span>
 										Page {currentlyReading.currentPage} of{" "}
@@ -62,13 +66,13 @@ export function CurrentlyReading() {
 					</div>
 				</article>
 
-				<aside className="flex flex-col rounded-2xl border border-line bg-surface-elevated/40 p-5 sm:p-6">
-					<p className="text-[0.68rem] font-medium tracking-[0.22em] text-fg-dimmed uppercase">
+				<aside className="flex flex-col rounded-2xl border border-line bg-surface-elevated/40 p-4 sm:p-5">
+					<p className="text-[0.68rem] font-medium tracking-[0.18em] text-fg-dimmed uppercase">
 						Up next
 					</p>
-					<ul className="mt-4 flex flex-col gap-4">
+					<ul className="mt-3 flex flex-col gap-3">
 						{upNext.map((book) => (
-							<li key={book.title} className="flex items-center gap-4">
+							<li key={book.title} className="flex items-center gap-3">
 								<BookCover book={book} size="sm" className="w-14 shrink-0" />
 								<div className="min-w-0">
 									<p className="truncate text-sm font-medium text-fg-highlighted">
@@ -84,7 +88,7 @@ export function CurrentlyReading() {
 							</li>
 						))}
 					</ul>
-					<p className="mt-auto border-t border-line pt-4 text-xs leading-relaxed text-fg-muted">
+					<p className="mt-auto border-t border-line pt-3 text-xs leading-relaxed text-fg-muted">
 						Always taking recommendations — especially anything with a little
 						romance and a lot of pining.
 					</p>
