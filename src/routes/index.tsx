@@ -16,18 +16,14 @@ function Home() {
 	return (
 		<>
 			<section className="relative flex flex-col items-center pt-6 pb-12 text-center sm:pt-10 sm:pb-16">
-				<div className="relative mb-5">
-					<div
-						aria-hidden="true"
-						className="absolute -inset-6 rounded-full bg-linear-to-r from-primary/30 via-secondary/25 to-primary/30 blur-2xl"
-					/>
+				<div className="mb-5">
 					<img
 						src="/static/images/avatar.jpg"
 						width={88}
 						height={88}
 						alt=""
 						fetchPriority="high"
-						className="relative size-22 rounded-full object-cover ring-2 ring-primary/40 ring-offset-4 ring-offset-surface"
+						className="size-22 rounded-full object-cover ring-2 ring-primary/40 ring-offset-4 ring-offset-surface"
 					/>
 				</div>
 
