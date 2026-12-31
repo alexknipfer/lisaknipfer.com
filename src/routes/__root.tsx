@@ -1,13 +1,10 @@
-import { TanStackDevtools } from "@tanstack/react-devtools";
 import type { QueryClient } from "@tanstack/react-query";
-import { ReactQueryDevtoolsPanel } from "@tanstack/react-query-devtools";
 import {
 	createRootRouteWithContext,
 	HeadContent,
 	Link,
 	Scripts,
 } from "@tanstack/react-router";
-import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import { Analytics } from "@vercel/analytics/react";
 
 import { Footer } from "#/components/Footer";
@@ -69,36 +66,23 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 				<script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
 				<HeadContent />
 			</head>
-			<body className="min-h-screen bg-surface font-sans text-fg antialiased">
+			<body className="min-h-dvh bg-surface font-sans text-fg antialiased">
 				<ThemeProvider>
 					<div
 						aria-hidden="true"
-						className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
+						className="pointer-events-none fixed inset-0 -z-10 hidden overflow-hidden sm:block"
 					>
 						<div className="absolute -top-40 left-1/2 size-[34rem] -translate-x-1/2 rounded-full bg-primary/15 blur-[120px]" />
 						<div className="absolute top-1/3 -right-48 size-[26rem] rounded-full bg-secondary/10 blur-[110px]" />
 						<div className="absolute -bottom-24 -left-40 size-[26rem] rounded-full bg-primary/10 blur-[110px]" />
 					</div>
 					<Nav />
-					<div className="relative mx-auto flex min-h-screen w-full max-w-4xl flex-col border-line px-4 pt-14 sm:border-x sm:px-6 lg:px-8">
+					<div className="relative mx-auto flex min-h-dvh w-full max-w-4xl flex-col border-line px-4 pt-14 sm:border-x sm:px-6 lg:px-8">
 						<main className="flex-1 pb-10 sm:pb-12">{children}</main>
 						<Footer />
 					</div>
 				</ThemeProvider>
 				<Analytics />
-				<TanStackDevtools
-					config={{ position: "bottom-right" }}
-					plugins={[
-						{
-							name: "Tanstack Router",
-							render: <TanStackRouterDevtoolsPanel />,
-						},
-						{
-							name: "Tanstack Query",
-							render: <ReactQueryDevtoolsPanel />,
-						},
-					]}
-				/>
 				<Scripts />
 			</body>
 		</html>

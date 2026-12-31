@@ -21,11 +21,22 @@ function readStoredTheme(): Theme {
 	return DEFAULT_THEME;
 }
 
+const THEME_COLORS: Record<Theme, string> = {
+	light: "#fdf8fb",
+	dark: "#120d1a",
+};
+
 function apply(theme: Theme) {
 	const root = document.documentElement;
 	root.classList.remove("light", "dark");
 	root.classList.add(theme);
 	root.style.colorScheme = theme;
+
+	// iOS Safari tints its browser chrome from this; keep it in sync with the
+	// selected theme instead of leaving the dark default in place.
+	document
+		.querySelector('meta[name="theme-color"]')
+		?.setAttribute("content", THEME_COLORS[theme]);
 }
 
 interface ThemeContextValue {
@@ -39,7 +50,9 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 	const [theme, setThemeState] = useState<Theme>(DEFAULT_THEME);
 
 	useEffect(() => {
-		setThemeState(readStoredTheme());
+		const initial = readStoredTheme();
+		apply(initial);
+		setThemeState(initial);
 	}, []);
 
 	const setTheme = useCallback((next: Theme) => {
