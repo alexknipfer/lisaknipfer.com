@@ -1,0 +1,163 @@
+@import "tailwindcss";
+@import "@fontsource/monaspace-neon/400.css";
+@import "@fontsource/monaspace-neon/500.css";
+@import "@fontsource/monaspace-neon/600.css";
+@import "@fontsource/monaspace-neon/700.css";
+@import "@fontsource/monaspace-krypton/500.css";
+@import "@fontsource/monaspace-krypton/600.css";
+@import "@fontsource/monaspace-krypton/700.css";
+
+/* `.dark` is toggled on <html> by src/lib/theme.tsx (dark is the default). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Semantic palette; values swap in `.dark` below. */
+:root {
+	--surface: #fdf8fb;
+	--surface-muted: #faf0f7;
+	--surface-elevated: #f6e9f1;
+	--fg: #4b3455;
+	--fg-muted: #7e6689;
+	--fg-dimmed: #a48fae;
+	--fg-highlighted: #2a1430;
+	--line: #f0dbe8;
+	--line-accented: #e3c6da;
+	--primary: #c2447f;
+	--secondary: #8b5cf6;
+	--on-primary: #ffffff;
+}
+
+.dark {
+	--surface: #120d1a;
+	--surface-muted: #171020;
+	--surface-elevated: #1f1529;
+	--fg: #e7dcf0;
+	--fg-muted: #b3a0c6;
+	--fg-dimmed: #86719b;
+	--fg-highlighted: #fdf8ff;
+	--line: #2b1e3a;
+	--line-accented: #3d2a52;
+	--primary: #f6a8c9;
+	--secondary: #b795f8;
+	--on-primary: #2a1430;
+}
+
+@theme inline {
+	--font-sans: "Monaspace Neon", ui-monospace, SFMono-Regular, Menlo, monospace,
+		"Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+	--font-title: "Monaspace Krypton", ui-monospace, SFMono-Regular, Menlo,
+		monospace, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+		"Noto Color Emoji";
+
+	--color-primary: var(--primary);
+	--color-secondary: var(--secondary);
+	--color-on-primary: var(--on-primary);
+	--color-surface: var(--surface);
+	--color-surface-muted: var(--surface-muted);
+	--color-surface-elevated: var(--surface-elevated);
+	--color-fg: var(--fg);
+	--color-fg-muted: var(--fg-muted);
+	--color-fg-dimmed: var(--fg-dimmed);
+	--color-fg-highlighted: var(--fg-highlighted);
+	--color-line: var(--line);
+	--color-line-accented: var(--line-accented);
+}
+
+@layer base {
+	*,
+	::after,
+	::before,
+	::backdrop,
+	::file-selector-button {
+		border-color: var(--color-line);
+	}
+
+	html {
+		overflow-y: scroll;
+		scroll-behavior: smooth;
+		background-color: var(--surface);
+	}
+
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6 {
+		font-family: var(--font-title);
+		font-optical-sizing: auto;
+	}
+
+	[id] {
+		scroll-margin-top: 6rem;
+	}
+
+	::selection {
+		background-color: var(--color-primary);
+		color: var(--surface);
+	}
+
+	button:not(:disabled),
+	[role="button"]:not(:disabled) {
+		cursor: pointer;
+	}
+
+	img {
+		max-width: 100%;
+		height: auto;
+	}
+}
+
+/* Accent underline that draws in from the left on hover */
+.link-animation {
+	background-image:
+		linear-gradient(var(--color-primary), var(--color-primary)),
+		linear-gradient(var(--color-line-accented), var(--color-line-accented));
+	background-position:
+		0 100%,
+		0 100%;
+	background-repeat: no-repeat;
+	background-size:
+		0% 2px,
+		100% 1px;
+	padding-bottom: 1px;
+	transition: background-size 0.6s cubic-bezier(0, 0.5, 0, 1);
+}
+
+.link-animation:hover,
+.link-animation:focus-visible {
+	background-size:
+		100% 2px,
+		100% 1px;
+}
+
+/* Soft, slow pulse for the "live" Spotify dot */
+@keyframes soft-pulse {
+	0%,
+	100% {
+		opacity: 1;
+		transform: scale(1);
+	}
+	50% {
+		opacity: 0.45;
+		transform: scale(0.8);
+	}
+}
+
+.live-dot {
+	animation: soft-pulse 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	*,
+	::before,
+	::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		transition-delay: 0s !important;
+	}
+}
