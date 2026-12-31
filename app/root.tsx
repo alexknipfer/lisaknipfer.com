@@ -12,6 +12,7 @@ import {
 } from '@remix-run/react';
 
 import Sidebar from './components/sidebar';
+import { Footer } from './components/footer';
 import { client } from './sanity/client';
 import { SanityPageSlugAndTitle, Settings } from './types/sanity';
 import { getPageSlugsAndTitlesQuery, settingsQuery } from './sanity/queries';
@@ -71,6 +72,7 @@ export default function App() {
                 pageSlugsAndTitles={pageSlugsAndTitles}
               />
               <Outlet />
+              <Footer />
             </div>
           </div>
         </main>
