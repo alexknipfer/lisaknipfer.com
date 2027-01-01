@@ -9,6 +9,8 @@ export const siteConfig = {
 	email: "hello@lisaknipfer.com",
 } as const;
 
+export const contactEmailUrl = `mailto:${siteConfig.email}?subject=Hello from lisaknipfer.com`;
+
 interface NavItem {
 	to: "/";
 	hash?: string;

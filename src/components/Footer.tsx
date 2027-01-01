@@ -1,7 +1,12 @@
 import InstagramIcon from "#/assets/icons/instagram.svg?react";
 import MailIcon from "#/assets/icons/mail.svg?react";
 import SpotifyIcon from "#/assets/icons/spotify.svg?react";
-import { instagramUrl, siteConfig, spotifyProfileUrl } from "#/lib/site";
+import {
+	contactEmailUrl,
+	instagramUrl,
+	siteConfig,
+	spotifyProfileUrl,
+} from "#/lib/site";
 
 const socialAccounts = [
 	{
@@ -15,7 +20,7 @@ const socialAccounts = [
 		label: `${siteConfig.name} on Spotify`,
 	},
 	{
-		link: `mailto:${siteConfig.email}?subject=Hello from lisaknipfer.com`,
+		link: contactEmailUrl,
 		icon: MailIcon,
 		label: `Email ${siteConfig.name}`,
 	},

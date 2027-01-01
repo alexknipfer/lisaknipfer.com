@@ -3,7 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { CurrentlyReading } from "#/components/CurrentlyReading";
 import { RecentlyListening } from "#/components/RecentlyListening";
 import { seo } from "#/lib/seo";
-import { siteConfig } from "#/lib/site";
+import { contactEmailUrl, siteConfig } from "#/lib/site";
 
 export const Route = createFileRoute("/")({
 	head: () => seo({ path: "/" }),
@@ -73,6 +73,12 @@ function Home() {
 						className="inline-flex items-center gap-2 rounded-full border border-line bg-surface-elevated/50 px-5 py-2.5 text-sm font-medium text-fg-highlighted transition hover:border-primary/40 hover:bg-surface-elevated focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
 					>
 						What I&apos;m reading
+					</a>
+					<a
+						href={contactEmailUrl}
+						className="inline-flex items-center gap-2 rounded-full border border-line bg-surface-elevated/50 px-5 py-2.5 text-sm font-medium text-fg-highlighted transition hover:border-primary/40 hover:bg-surface-elevated focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+					>
+						Say hello
 					</a>
 				</div>
 			</section>
