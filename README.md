@@ -27,12 +27,6 @@ See `.env.example` for a template.
 
 Without valid credentials the section shows a friendly empty state; the rest of the site is unaffected.
 
-To preview the section with sample tracks instead of calling Spotify:
-
-```bash
-SPOTIFY_MOCK=true pnpm dev
-```
-
 > Refresh tokens can be revoked or rotated (for example when the same account re-authorizes). If the section goes empty, generate a fresh token with `pnpm spotify:auth`:
 >
 > 1. In the Spotify developer dashboard, add `http://127.0.0.1:8888/callback` to the app's redirect URIs.
@@ -45,7 +39,6 @@ Everything except Lisa's name is placeholder content for now:
 
 - `src/lib/site.ts` — name, role, location, nav links, placeholder social profiles
 - `src/lib/books.ts` — current read, progress, and the "up next" shelf
-- `src/lib/spotify/mock-tracks.ts` — sample tracks used with `SPOTIFY_MOCK=true`
 
 ## Scripts
 

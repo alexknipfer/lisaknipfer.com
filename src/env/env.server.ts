@@ -15,8 +15,6 @@ export const env = createEnv({
 		SPOTIFY_CLIENT_ID: z.string().min(1).optional(),
 		SPOTIFY_CLIENT_SECRET: z.string().min(1).optional(),
 		SPOTIFY_REFRESH_TOKEN: z.string().min(1).optional(),
-		// Render sample tracks instead of calling Spotify (handy for local design work).
-		SPOTIFY_MOCK: z.stringbool().optional().default(false),
 	},
 	runtimeEnv: process.env,
 	emptyStringAsUndefined: true,

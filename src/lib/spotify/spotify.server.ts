@@ -1,5 +1,3 @@
-import { env } from "#/env/env.server";
-import { MOCK_RECENTLY_PLAYED } from "#/lib/spotify/mock-tracks";
 import {
 	mapRecentlyPlayed,
 	type RecentlyPlayedTrack,
@@ -16,13 +14,6 @@ export type SpotifyApiClient = Awaited<
 >;
 
 export async function createSpotifyApiClient() {
-	if (env.SPOTIFY_MOCK) {
-		return {
-			getRecentlyPlayed: async (): Promise<RecentlyPlayedTrack[]> =>
-				MOCK_RECENTLY_PLAYED.slice(0, TRACK_COUNT),
-		};
-	}
-
 	const { access_token } = await SpotifyAuth.getAccessToken();
 
 	function spotifyFetch(path: string) {
