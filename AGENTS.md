@@ -56,7 +56,7 @@ src/
     theme.tsx            light/dark provider + no-flash bootstrap script
     middleware.ts        server fn middleware (spotifyClientMiddleware → context.spotifyClient)
     spotify-auth.server.ts  refresh-token → access-token exchange
-    spotify/             API client, server fn, pure mapper, mock tracks
+    spotify/             API client, server fn, pure mapper
   env/env.server.ts      optional, validated server env (@t3-oss/env-core + zod)
   types/spotify.ts       Spotify Web API types
   assets/icons/          SVGs imported as components: `import X from "#/assets/icons/x.svg?react"`
@@ -88,7 +88,6 @@ site renders without Spotify:
 | `SPOTIFY_CLIENT_ID`     | Spotify app client id                               |
 | `SPOTIFY_CLIENT_SECRET` | Spotify app client secret                           |
 | `SPOTIFY_REFRESH_TOKEN` | Refresh token with `user-read-recently-played` scope |
-| `SPOTIFY_MOCK`          | `true` → render sample tracks, skip the API         |
 
 `vite.config.ts` mirrors `.env` / `.env.local` into `process.env` for local dev and build;
 `src/env/env.server.ts` also calls `process.loadEnvFile` so a local `pnpm start` picks them up.
