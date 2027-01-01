@@ -23,7 +23,7 @@ export const Route = createRootRouteWithContext<{
 				content:
 					"minimum-scale=1, initial-scale=1, width=device-width, shrink-to-fit=no, viewport-fit=cover",
 			},
-			{ name: "theme-color", content: "#120d1a" },
+			{ name: "theme-color", content: "#fdf8fb" },
 		],
 		links: [
 			{ rel: "stylesheet", href: appCss },
@@ -62,9 +62,9 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 	return (
 		<html lang="en" suppressHydrationWarning>
 			<head>
+				<HeadContent />
 				{/* biome-ignore lint/security/noDangerouslySetInnerHtml: static theme bootstrap script, avoids flash of incorrect theme */}
 				<script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
-				<HeadContent />
 			</head>
 			<body className="min-h-dvh bg-surface font-sans text-fg antialiased">
 				<ThemeProvider>
