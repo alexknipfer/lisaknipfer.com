@@ -101,7 +101,8 @@ a fresh `SPOTIFY_REFRESH_TOKEN`; add that redirect URI to the Spotify app first.
 - Palette: plum surfaces, pink `primary`, lavender `secondary`. Semantic tokens in
   `src/styles.css` (`surface`, `surface-elevated`, `fg`, `fg-muted`, `fg-highlighted`, `line`,
   `primary`, `secondary`, `on-primary`) swap values under `.dark`; use them instead of raw
-  gray/zinc classes. Dark is the default theme; the toggle persists to `localStorage`.
+  gray/zinc classes. The theme follows the system color scheme by default; a manual toggle
+  persists an override to `localStorage`.
 - Type: Monaspace Krypton (headings) + Monaspace Neon (body) — mono type, same as
   alexknipfer.com.
 - Layout: `max-w-4xl` column with side borders (`sm:border-x`) in `__root.tsx`.

@@ -9,22 +9,30 @@ import {
 export type Theme = "light" | "dark";
 
 const STORAGE_KEY = "theme";
-const DEFAULT_THEME: Theme = "dark";
-
-export const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('${STORAGE_KEY}');var d=document.documentElement;var r=t==='light'?'light':'${DEFAULT_THEME}';d.classList.remove('light','dark');d.classList.add(r);d.style.colorScheme=r;}catch(e){}})();`;
-
-function readStoredTheme(): Theme {
-	try {
-		const stored = window.localStorage.getItem(STORAGE_KEY);
-		if (stored === "light" || stored === "dark") return stored;
-	} catch {}
-	return DEFAULT_THEME;
-}
+const SYSTEM_THEME_QUERY = "(prefers-color-scheme: dark)";
 
 const THEME_COLORS: Record<Theme, string> = {
 	light: "#fdf8fb",
 	dark: "#120d1a",
 };
+
+export function resolveTheme(
+	storedTheme: string | null,
+	prefersDark: boolean,
+): Theme {
+	if (storedTheme === "light" || storedTheme === "dark") return storedTheme;
+	return prefersDark ? "dark" : "light";
+}
+
+export const THEME_INIT_SCRIPT = `(function(){var t=null;try{t=localStorage.getItem('${STORAGE_KEY}')}catch(e){}var p=false;try{p=window.matchMedia('${SYSTEM_THEME_QUERY}').matches}catch(e){}var r=t==='light'||t==='dark'?t:(p?'dark':'light');var d=document.documentElement;d.classList.remove('light','dark');d.classList.add(r);d.style.colorScheme=r;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',r==='dark'?'${THEME_COLORS.dark}':'${THEME_COLORS.light}');})();`;
+
+function readStoredTheme(): string | null {
+	try {
+		return window.localStorage.getItem(STORAGE_KEY);
+	} catch {
+		return null;
+	}
+}
 
 function apply(theme: Theme) {
 	const root = document.documentElement;
@@ -33,7 +41,7 @@ function apply(theme: Theme) {
 	root.style.colorScheme = theme;
 
 	// iOS Safari tints its browser chrome from this; keep it in sync with the
-	// selected theme instead of leaving the dark default in place.
+	// selected theme.
 	document
 		.querySelector('meta[name="theme-color"]')
 		?.setAttribute("content", THEME_COLORS[theme]);
@@ -47,12 +55,20 @@ interface ThemeContextValue {
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-	const [theme, setThemeState] = useState<Theme>(DEFAULT_THEME);
+	const [theme, setThemeState] = useState<Theme>("dark");
 
 	useEffect(() => {
-		const initial = readStoredTheme();
-		apply(initial);
-		setThemeState(initial);
+		const mediaQuery = window.matchMedia(SYSTEM_THEME_QUERY);
+
+		const syncTheme = () => {
+			const next = resolveTheme(readStoredTheme(), mediaQuery.matches);
+			apply(next);
+			setThemeState(next);
+		};
+
+		syncTheme();
+		mediaQuery.addEventListener("change", syncTheme);
+		return () => mediaQuery.removeEventListener("change", syncTheme);
 	}, []);
 
 	const setTheme = useCallback((next: Theme) => {

@@ -7,7 +7,7 @@
 @import "@fontsource/monaspace-krypton/600.css";
 @import "@fontsource/monaspace-krypton/700.css";
 
-/* `.dark` is toggled on <html> by src/lib/theme.tsx (dark is the default). */
+/* `.light`/`.dark` is applied to <html> by src/lib/theme.tsx from the system preference. */
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* Semantic palette; values swap in `.dark` below. */
