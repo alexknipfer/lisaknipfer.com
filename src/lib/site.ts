@@ -2,7 +2,7 @@ export const SITE_URL = "https://lisaknipfer.com";
 
 export const siteConfig = {
 	name: "Lisa Knipfer",
-	role: "Fulfillment Expert",
+	role: "fulfillment expert",
 	location: "Cincinnati, Ohio",
 	description:
 		"Lisa Knipfer's little corner of the internet — what she's reading, what she's listening to, and the things she loves.",
