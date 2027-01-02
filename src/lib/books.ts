@@ -14,7 +14,7 @@ export interface CurrentBook extends Book {
 
 // Mock reading list — swap in Lisa's real shelf later.
 export const currentlyReading: CurrentBook = {
-	title: "The Seven Husbands of Evelyn Hugo",
+	title: "Murdle: Volume 3",
 	author: "Taylor Jenkins Reid",
 	pages: 389,
 	currentPage: 265,
