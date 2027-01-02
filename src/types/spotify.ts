@@ -20,6 +20,25 @@ export interface SpotifyRecentlyPlayedItem {
 	context: SpotifyContext | null;
 }
 
+export interface SpotifyCurrentlyPlayingResponse {
+	currently_playing_type: string;
+	is_playing: boolean;
+	item: SpotifyTrack | SpotifyEpisode | null;
+}
+
+export interface SpotifyEpisode {
+	external_urls?: SpotifyExternalUrls;
+	id: string;
+	images?: SpotifyImage[];
+	name: string;
+	show?: SpotifyShow;
+}
+
+export interface SpotifyShow {
+	images?: SpotifyImage[];
+	name: string;
+}
+
 export interface SpotifyCursors {
 	after: string;
 	before: string;

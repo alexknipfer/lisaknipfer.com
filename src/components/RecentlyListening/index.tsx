@@ -1,5 +1,6 @@
 import MusicIcon from "#/assets/icons/music.svg?react";
 import SpotifyIcon from "#/assets/icons/spotify.svg?react";
+import { NowPlayingWidget } from "#/components/RecentlyListening/NowPlayingWidget";
 import { useRecentlyPlayed } from "#/components/RecentlyListening/useRecentlyPlayed";
 import { SectionHeader } from "#/components/SectionHeader";
 import { spotifyProfileUrl } from "#/lib/site";
@@ -18,7 +19,7 @@ export function RecentlyListening() {
 				id="listening-title"
 				eyebrow="On repeat"
 				title="Recently listening"
-				description="A peek at the songs that have been keeping me company lately, pulled straight from Spotify."
+				description="What&apos;s spinning right now, plus the songs that have been keeping me company lately — pulled straight from Spotify."
 				action={
 					<a
 						href={spotifyProfileUrl}
@@ -33,7 +34,7 @@ export function RecentlyListening() {
 			/>
 
 			<div className="mt-6 rounded-2xl border border-line bg-surface-elevated/40 p-4 sm:p-5">
-				<div className="mb-3 flex items-center justify-between gap-3 border-b border-line pb-3">
+				<div className="flex items-center justify-between gap-3 border-b border-line pb-3">
 					<span className="flex items-center gap-2 text-xs font-medium text-fg-muted">
 						<SpotifyIcon className="size-4 text-[#1ed760]" aria-hidden="true" />
 						Live from my Spotify
@@ -44,19 +45,29 @@ export function RecentlyListening() {
 					</span>
 				</div>
 
-				{isLoading ? (
-					<TrackSkeletons />
-				) : tracks && tracks.length > 0 ? (
-					<ul className="grid grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-3 lg:grid-cols-5">
-						{tracks.map((track) => (
-							<li key={track.id}>
-								<TrackCard track={track} />
-							</li>
-						))}
-					</ul>
-				) : (
-					<EmptyState />
-				)}
+				<div className="mt-4">
+					<NowPlayingWidget />
+				</div>
+
+				<div className="mt-5 border-t border-line pt-4">
+					<h3 className="mb-3 text-[0.68rem] font-medium tracking-[0.18em] text-fg-dimmed uppercase">
+						Recently played
+					</h3>
+
+					{isLoading ? (
+						<TrackSkeletons />
+					) : tracks && tracks.length > 0 ? (
+						<ul className="grid grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-3 lg:grid-cols-5">
+							{tracks.map((track) => (
+								<li key={track.id}>
+									<TrackCard track={track} />
+								</li>
+							))}
+						</ul>
+					) : (
+						<EmptyState />
+					)}
+				</div>
 			</div>
 		</section>
 	);

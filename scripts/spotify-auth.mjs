@@ -12,7 +12,10 @@ import { createServer } from "node:http";
  */
 const REDIRECT_URI =
 	process.env.SPOTIFY_REDIRECT_URI ?? "http://127.0.0.1:8888/callback";
-const SCOPES = ["user-read-recently-played"];
+const SCOPES = [
+	"user-read-recently-played",
+	"user-read-currently-playing",
+];
 
 for (const file of [".env", ".env.local"]) {
 	try {

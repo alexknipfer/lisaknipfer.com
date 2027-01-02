@@ -17,8 +17,8 @@ script invokes `@tanstack/intent` by path.
 
 # lisaknipfer.com — TanStack Start
 
-Lisa Knipfer's personal site: a hero, a Spotify "recently listening" section, and a
-currently-reading shelf. All copy and content except Lisa's name is placeholder.
+Lisa Knipfer's personal site: a hero, a Spotify "recently listening" section with a now playing
+widget, and a currently-reading shelf. All copy and content except Lisa's name is placeholder.
 
 ## Stack
 
@@ -45,7 +45,7 @@ src/
     sitemap[.]xml.ts     GET /sitemap.xml
   components/
     Nav.tsx              floating pill → blurred bar, mobile drawer with anchors
-    RecentlyListening/   Spotify grid + `useRecentlyPlayed` query options
+    RecentlyListening/   Spotify now playing widget + recent grid + query hooks
     CurrentlyReading/    current book card + "up next" shelf
     BookCover.tsx        decorative CSS-gradient book covers
     Footer.tsx, Heading.tsx, SectionHeader.tsx, MenuIcon.tsx, ThemeSwitchButton.tsx
@@ -56,7 +56,7 @@ src/
     theme.tsx            light/dark provider + no-flash bootstrap script
     middleware.ts        server fn middleware (spotifyClientMiddleware → context.spotifyClient)
     spotify-auth.server.ts  refresh-token → access-token exchange
-    spotify/             API client, server fn, pure mapper
+    spotify/             API client, server fns, pure mappers
   env/env.server.ts      optional, validated server env (@t3-oss/env-core + zod)
   types/spotify.ts       Spotify Web API types
   assets/icons/          SVGs imported as components: `import X from "#/assets/icons/x.svg?react"`
@@ -87,7 +87,7 @@ site renders without Spotify:
 | ----------------------- | --------------------------------------------------- |
 | `SPOTIFY_CLIENT_ID`     | Spotify app client id                               |
 | `SPOTIFY_CLIENT_SECRET` | Spotify app client secret                           |
-| `SPOTIFY_REFRESH_TOKEN` | Refresh token with `user-read-recently-played` scope |
+| `SPOTIFY_REFRESH_TOKEN` | Refresh token with `user-read-recently-played` and `user-read-currently-playing` scopes |
 
 `vite.config.ts` mirrors `.env` / `.env.local` into `process.env` for local dev and build;
 `src/env/env.server.ts` also calls `process.loadEnvFile` so a local `pnpm start` picks them up.
