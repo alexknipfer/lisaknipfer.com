@@ -33,10 +33,7 @@ function Home() {
 				</p>
 
 				<h1 className="mt-5 font-title text-4xl leading-[1.08] font-semibold tracking-tight text-fg-highlighted sm:text-5xl lg:text-6xl">
-					Lisa{" "}
-					<span className="bg-linear-to-r from-primary via-secondary to-primary bg-clip-text text-transparent">
-						Knipfer
-					</span>
+					Lisa Knipfer
 				</h1>
 
 				<p className="mt-3 text-base text-fg sm:text-lg">
