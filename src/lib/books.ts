@@ -14,9 +14,9 @@ export interface CurrentBook extends Book {
 
 // Mock reading list — swap in Lisa's real shelf later.
 export const currentlyReading: CurrentBook = {
-	title: "The Seven Husbands of Evelyn Hugo",
-	author: "Taylor Jenkins Reid",
-	pages: 389,
+	title: "Murdle: Volume 3",
+	author: "G. T. Karber",
+	pages: 384,
 	currentPage: 265,
 	progress: 68,
 	cover: "from-[#6d1f3d] via-[#a63a63] to-[#e79ab5]",
