@@ -15,19 +15,19 @@ The dev server runs on http://127.0.0.1:3000 (Spotify rejects `localhost` redire
 
 ## Spotify
 
-The "Recently listening" section reads from the Spotify Web API (`/me/player/recently-played`). Add these to `.env` (or `.env.local`):
+The "Recently listening" section and its now playing widget read from the Spotify Web API (`/me/player/recently-played` and `/me/player/currently-playing`). Add these to `.env` (or `.env.local`):
 
 ```bash
 SPOTIFY_CLIENT_ID=...
 SPOTIFY_CLIENT_SECRET=...
-SPOTIFY_REFRESH_TOKEN=...   # needs the user-read-recently-played scope
+SPOTIFY_REFRESH_TOKEN=...   # needs user-read-recently-played + user-read-currently-playing
 ```
 
 See `.env.example` for a template.
 
 Without valid credentials the section shows a friendly empty state; the rest of the site is unaffected.
 
-> Refresh tokens can be revoked or rotated (for example when the same account re-authorizes). If the section goes empty, generate a fresh token with `pnpm spotify:auth`:
+> Refresh tokens can be revoked or rotated (for example when the same account re-authorizes), and older tokens may lack the `user-read-currently-playing` scope. If the section goes empty, generate a fresh token with `pnpm spotify:auth`:
 >
 > 1. In the Spotify developer dashboard, add `http://127.0.0.1:8888/callback` to the app's redirect URIs.
 > 2. Run `pnpm spotify:auth` and approve access in the browser.
